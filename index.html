@@ -1,1 +1,1020 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahdev Kumar - Interactive Resume & Portfolio</title>
+    <!-- FontAwesome & Google Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- html2pdf.js for Client-Side PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --secondary: #0f172a;
+            --accent: #38bdf8;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.85rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 40px;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 4rem 0 2rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-card i {
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        .info-card div p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .info-card div h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* Section Layout */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: #fff;
+        }
+
+        .card-subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .card-date {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .card-body ul {
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .card-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .skill-badge i {
+            color: var(--accent);
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Action Buttons on Cards for Admin */
+        .admin-controls {
+            display: none;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--border);
+            padding-top: 0.8rem;
+        }
+
+        body.admin-mode .admin-controls {
+            display: flex;
+        }
+
+        /* Modal / Form Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Printable Resume View (Hidden by default, used for PDF generation) */
+        #printable-resume {
+            display: none;
+            background: white;
+            color: #1e293b;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        #printable-resume h1 { color: #0284c7; font-size: 26px; text-transform: uppercase; margin-bottom: 5px; }
+        #printable-resume h2 { color: #334155; font-size: 16px; font-weight: 600; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+        #printable-resume h3 { color: #0f172a; font-size: 16px; margin-bottom: 2px; }
+        #printable-resume .pdf-header { border-bottom: 2px solid #0284c7; padding-bottom: 15px; margin-bottom: 20px; }
+        #printable-resume .pdf-contact { display: flex; flex-wrap: wrap; gap: 15px; font-size: 12px; color: #475569; margin-top: 8px; }
+        #printable-resume .pdf-section { margin-bottom: 20px; }
+        #printable-resume .pdf-item { margin-bottom: 12px; }
+        #printable-resume .pdf-item-head { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; }
+        #printable-resume ul { padding-left: 20px; font-size: 13px; color: #334155; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .container { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SAHDEV<span>KUMAR</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+        </ul>
+        <div style="display: flex; gap: 0.8rem;">
+            <button class="btn btn-outline" onclick="downloadPDF()">
+                <i class="fa-solid => fa-file-pdf"></i> Download PDF
+            </button>
+            <button class="btn btn-primary" id="admin-login-btn" onclick="openLoginModal()">
+                <i class="fa-solid fa-lock"></i> Admin Login
+            </button>
+        </div>
+    </nav>
+
+    <!-- Admin Status Banner -->
+    <div id="admin-banner" style="display:none; background: #0284c7; color: white; text-align: center; padding: 0.5rem; position: fixed; top: 60px; width: 100%; z-index: 999; font-weight: 600;">
+        <i class="fa-solid fa-user-shield"></i> Admin Mode Active - Data modifications will persist in your browser. 
+        <button class="btn btn-sm btn-danger" style="margin-left: 10px;" onclick="logoutAdmin()">Logout</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section id="about" class="hero">
+            <div>
+                <span class="hero-badge" id="hero-badge">ERP & IT EXECUTIVE | SAP | I3MS</span>
+                <h1 class="hero-title" id="hero-name">SAHDEV KUMAR</h1>
+                <div class="hero-subtitle" id="hero-title">ERP & IT EXECUTIVE | SAP | I3MS | EXCEL AUTOMATION</div>
+                <p class="hero-desc" id="hero-profile">
+                    Experienced ERP & IT Executive with 5+ years of experience in SAP, I3MS operations, weighbridge management, stock analysis, dispatch coordination, and Excel automation. Skilled in VBA, Google Apps Script, SQL, and Python-based desktop applications.
+                </p>
+
+                <div class="contact-info-grid">
+                    <div class="info-card">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <p>Phone</p>
+                            <h4 id="info-phone">9399219252</h4>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <p>Email</p>
+                            <h4 id="info-email">sahdevkumaryadaw@gmail.com</h4>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-globe"></i>
+                        <div>
+                            <p>Website</p>
+                            <h4 id="info-website">www.sahdevkumartech.in</h4>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <p>Location</p>
+                            <h4 id="info-location">Angul, Odisha / Jashpur, CG</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-controls">
+                    <button class="btn btn-sm btn-outline" onclick="openEditProfileModal()"><i class="fa-solid fa-pen"></i> Edit Personal Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Work Experience</h2>
+                <button class="btn btn-sm btn-primary admin-controls" onclick="openAddExpModal()"><i class="fa-solid fa-plus"></i> Add Experience</button>
+            </div>
+            <div class="timeline" id="experience-list">
+                <!-- JS Populated -->
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="section-title"><i class="fa-solid fa-gears"></i> Key Skills & Expertise</h2>
+                <button class="btn btn-sm btn-primary admin-controls" onclick="openAddSkillModal()"><i class="fa-solid fa-plus"></i> Add Skill</button>
+            </div>
+            <div class="skills-grid" id="skills-list">
+                <!-- JS Populated -->
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Key Projects</h2>
+                <button class="btn btn-sm btn-primary admin-controls" onclick="openAddProjectModal()"><i class="fa-solid fa-plus"></i> Add Project</button>
+            </div>
+            <div class="projects-grid" id="projects-list">
+                <!-- JS Populated -->
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education & Certification</h2>
+                <button class="btn btn-sm btn-primary admin-controls" onclick="openAddEduModal()"><i class="fa-solid fa-plus"></i> Add Education</button>
+            </div>
+            <div class="skills-grid" id="education-list">
+                <!-- JS Populated -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Hidden Printable Resume DOM Structure -->
+    <div id="printable-resume">
+        <div class="pdf-header">
+            <h1 id="pdf-name">Sahdev Kumar</h1>
+            <div style="font-weight: bold; color: #0284c7; margin-bottom: 5px;" id="pdf-title">ERP & IT Executive</div>
+            <div class="pdf-contact">
+                <span><i class="fa-solid fa-phone"></i> <span id="pdf-phone"></span></span> |
+                <span><i class="fa-solid fa-envelope"></i> <span id="pdf-email"></span></span> |
+                <span><i class="fa-solid fa-globe"></i> <span id="pdf-website"></span></span> |
+                <span><i class="fa-solid fa-location-dot"></i> <span id="pdf-location"></span></span>
+            </div>
+        </div>
+
+        <div class="pdf-section">
+            <h2>PROFILE SUMMARY</h2>
+            <p id="pdf-profile" style="font-size: 13px; color: #334155;"></p>
+        </div>
+
+        <div class="pdf-section">
+            <h2>WORK EXPERIENCE</h2>
+            <div id="pdf-experience"></div>
+        </div>
+
+        <div class="pdf-section">
+            <h2>KEY SKILLS</h2>
+            <ul id="pdf-skills" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;"></ul>
+        </div>
+
+        <div class="pdf-section">
+            <h2>PROJECTS</h2>
+            <div id="pdf-projects"></div>
+        </div>
+
+        <div class="pdf-section">
+            <h2>EDUCATION</h2>
+            <div id="pdf-education"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <button class="close-btn" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Login ID</label>
+                    <input type="text" id="login-id" class="form-control" required placeholder="Default: admin">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-pass" class="form-control" required placeholder="Default: Admin@112233">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile Header</h3>
+                <button class="close-btn" onclick="closeModal('profile-modal')">&times;</button>
+            </div>
+            <form onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="edit-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="edit-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="edit-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="edit-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="text" id="edit-website" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="edit-location" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Profile Summary</label>
+                    <textarea id="edit-summary" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal Generic Container -->
+    <div class="modal" id="generic-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Form</h3>
+                <button class="close-btn" onclick="closeModal('generic-modal')">&times;</button>
+            </div>
+            <form id="generic-form">
+                <div id="modal-fields"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Item</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Default State Data
+        const initialData = {"personal_info": {"name": "SAHDEV KUMAR", "title": "ERP & IT EXECUTIVE | SAP | I3MS | EXCEL AUTOMATION", "phone": "9399219252", "email": "sahdevkumaryadaw@gmail.com", "website": "www.sahdevkumartech.in", "location": "Ludeg, Jashpur, CG - 496220", "dob": "09th Oct 1996", "nationality": "Indian", "marital_status": "Married", "address": "Kukargaon, Bagbahar, Jashpur, Chhattisgarh - 466220", "profile": "Experienced ERP & IT Executive with 5+ years of experience in SAP, I3MS operations, weighbridge management, stock analysis, dispatch coordination, and Excel automation. Skilled in VBA, Google Apps Script, SQL, and Python-based desktop applications. Proven ability to streamline logistics operations, automate reports, and improve operational efficiency in mining and industrial environments."}, "key_skills": ["ERP & SAP Operations", "Advanced Excel (AI & VBA Coding)", "Weighbridge Management", "E-way Bill Generation (I3MS)", "Stock & Report Analysis", "Google Forms & Apps Scripts", "System & Network Administration", "Python Application Development", "Database Management (SQL, MySQL)"], "work_experience": [{"id": 1, "role": "System IT & I3MS ERP Executive", "company": "Utkal-D&E Coal Mine Project (NALCO) | UCMIPL \u2013 Angul, Odisha", "period": "May 2023 - Present", "details": ["Expertise in I3MS operations, ERP management, and stock analysis.", "Generated and managed 200+ E-Way Bills daily with accurate SAP/I3MS synchronization.", "Efficiently handled coal dispatch operations and logistics coordination.", "Ensured compliance with government regulations and mining safety standards.", "Performed data analysis for transportation optimization and stock management.", "Coordinated with multiple departments and stakeholders for smooth operations.", "Proficient in ERP, SAP, MS Office, and reporting management.", "Provided basic hardware, software, and network troubleshooting support."]}, {"id": 2, "role": "Weighbridge Operator", "company": "Ambuja (Gare Palma VI/8 Coal Mines) | Randstad India Pvt. Ltd. \u2013 Raigarh, CG", "period": "Feb 2022 \u2013 Jan 2023", "details": ["Managed weighbridge operations using SAP (MM Module).", "Managed daily stock reconciliation and dispatch reporting for 500+ MT coal movement operations.", "Created and analyzed Excel reports, charts, and operational data for better decision-making.", "Ensured accuracy in stock reconciliation, transaction records, and data management.", "Coordinated with operations and logistics teams for smooth dispatch activities.", "Maintained daily dispatch records and monitored transportation workflow efficiently."]}, {"id": 3, "role": "Data Entry Operator", "company": "IFFCO Paradip, Odisha | SIS India Pvt. Ltd.", "period": "March 2018 \u2013 Jan 2022", "details": ["Efficiently managed data entry in ERP systems and MS Office, ensuring accuracy and consistency.", "Assisted in generating detailed reports and optimizing SAP operations for seamless workflow.", "Analyzed data trends to improve decision-making and operational efficiency.", "Collaborated with teams to enhance process automation and streamline reporting."]}], "projects": [{"id": 1, "title": "Excel & VBA Automation Dashboard", "description": "Automated stock reports, charts, and dispatch analysis using Excel VBA and advanced formulas.", "link": "https://www.sahdevkumartech.in"}, {"id": 2, "title": "Google Sheets Real-Time Reporting System", "description": "Developed Google Sheets & Apps Script based live reporting and data management system.", "link": "https://www.sahdevkumartech.in"}, {"id": 3, "title": "Python GUI Applications", "description": "Built Tkinter-based lightweight desktop applications for operational and transport management.", "link": "https://www.sahdevkumartech.in"}], "education": [{"id": 1, "degree": "10th (CGBSE)", "year": "2013", "details": "Higher Secondary Examination Passed with 40%"}, {"id": 2, "degree": "12th (CGBSE)", "year": "2015", "details": "Higher Secondary Examination Passed with 55%"}, {"id": 3, "degree": "DCA (Diploma in Computer Applications)", "year": "2024-25", "details": "Grade - 79% | Samant Chandra Sekhar Information & Technology \u2013 Nayagarh, Odisha"}], "languages": ["English (India)", "Hindi (India)", "Odia (Sambalpuri)"], "hobbies": ["Playing Cricket", "Surfing the Internet", "Making Friends"], "strengths": ["Positive Attitude", "Hardworking & Dedicated", "Quick Learner", "Team Player"]};
+
+        let appData = JSON.parse(localStorage.getItem('sahdev_resume_data')) || initialData;
+        let isAdmin = false;
+
+        function saveToLocalStorage() {
+            localStorage.setItem('sahdev_resume_data', JSON.stringify(appData));
+            renderAll();
+        }
+
+        // Render Functions
+        function renderAll() {
+            renderHeader();
+            renderExperience();
+            renderSkills();
+            renderProjects();
+            renderEducation();
+            renderPrintablePDF();
+        }
+
+        function renderHeader() {
+            document.getElementById('hero-name').innerText = appData.personal_info.name;
+            document.getElementById('hero-title').innerText = appData.personal_info.title;
+            document.getElementById('hero-profile').innerText = appData.personal_info.profile;
+            document.getElementById('info-phone').innerText = appData.personal_info.phone;
+            document.getElementById('info-email').innerText = appData.personal_info.email;
+            document.getElementById('info-website').innerText = appData.personal_info.website;
+            document.getElementById('info-location').innerText = appData.personal_info.location;
+        }
+
+        function renderExperience() {
+            const container = document.getElementById('experience-list');
+            container.innerHTML = appData.work_experience.map((exp, idx) => `
+                <div class="timeline-item">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">${exp.role}</div>
+                                <div class="card-subtitle">${exp.company}</div>
+                            </div>
+                            <div class="card-date">${exp.period}</div>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                ${exp.details.map(d => `<li>${d}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="admin-controls">
+                            <button class="btn btn-sm btn-outline" onclick="openAddExpModal(${idx})"><i class="fa-solid fa-pen"></i> Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteExperience(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skills-list');
+            container.innerHTML = appData.key_skills.map((skill, idx) => `
+                <div class="skill-badge">
+                    <span><i class="fa-solid fa-check-circle"></i> ${skill}</span>
+                    <div class="admin-controls" style="margin-top:0; border:none; padding:0;">
+                        <button class="btn btn-sm btn-danger" onclick="deleteSkill(${idx})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projects-list');
+            container.innerHTML = appData.projects.map((proj, idx) => `
+                <div class="card">
+                    <div class="card-title">${proj.title}</div>
+                    <p style="color: var(--text-muted); margin: 0.5rem 0; font-size: 0.95rem;">${proj.description}</p>
+                    <a href="${proj.link}" target="_blank" style="color: var(--accent); font-size: 0.85rem; text-decoration:none;"><i class="fa-solid fa-link"></i> ${proj.link}</a>
+                    <div class="admin-controls">
+                        <button class="btn btn-sm btn-outline" onclick="openAddProjectModal(${idx})"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteProject(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderEducation() {
+            const container = document.getElementById('education-list');
+            container.innerHTML = appData.education.map((edu, idx) => `
+                <div class="card">
+                    <div class="card-title">${edu.degree}</div>
+                    <div class="card-subtitle">${edu.year}</div>
+                    <p style="color: var(--text-muted); font-size:0.9rem; margin-top:0.3rem;">${edu.details}</p>
+                    <div class="admin-controls">
+                        <button class="btn btn-sm btn-danger" onclick="deleteEducation(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPrintablePDF() {
+            document.getElementById('pdf-name').innerText = appData.personal_info.name;
+            document.getElementById('pdf-title').innerText = appData.personal_info.title;
+            document.getElementById('pdf-phone').innerText = appData.personal_info.phone;
+            document.getElementById('pdf-email').innerText = appData.personal_info.email;
+            document.getElementById('pdf-website').innerText = appData.personal_info.website;
+            document.getElementById('pdf-location').innerText = appData.personal_info.location;
+            document.getElementById('pdf-profile').innerText = appData.personal_info.profile;
+
+            document.getElementById('pdf-experience').innerHTML = appData.work_experience.map(exp => `
+                <div class="pdf-item">
+                    <div class="pdf-item-head">
+                        <span>${exp.role} - ${exp.company}</span>
+                        <span>${exp.period}</span>
+                    </div>
+                    <ul>${exp.details.map(d => `<li>${d}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+
+            document.getElementById('pdf-skills').innerHTML = appData.key_skills.map(s => `<li>${s}</li>`).join('');
+
+            document.getElementById('pdf-projects').innerHTML = appData.projects.map(p => `
+                <div style="margin-bottom:8px;">
+                    <strong>${p.title}</strong>: <span style="font-size:12px; color:#475569;">${p.description}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('pdf-education').innerHTML = appData.education.map(e => `
+                <div style="font-size:13px; margin-bottom:5px;">
+                    <strong>${e.degree}</strong> (${e.year}) - ${e.details}
+                </div>
+            `).join('');
+        }
+
+        // Admin Auth
+        function openLoginModal() {
+            document.getElementById('login-modal').classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('login-id').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if(id === 'admin' && pass === 'Admin@112233') {
+                isAdmin = true;
+                document.body.classList.add('admin-mode');
+                document.getElementById('admin-banner').style.display = 'block';
+                document.getElementById('admin-login-btn').style.display = 'none';
+                closeModal('login-modal');
+                alert('Admin Login Successful!');
+            } else {
+                alert('Invalid Credentials! (Hint: admin / Admin@112233)');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            document.body.classList.remove('admin-mode');
+            document.getElementById('admin-banner').style.display = 'none';
+            document.getElementById('admin-login-btn').style.display = 'inline-flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Profile Editing
+        function openEditProfileModal() {
+            document.getElementById('edit-name').value = appData.personal_info.name;
+            document.getElementById('edit-title').value = appData.personal_info.title;
+            document.getElementById('edit-phone').value = appData.personal_info.phone;
+            document.getElementById('edit-email').value = appData.personal_info.email;
+            document.getElementById('edit-website').value = appData.personal_info.website;
+            document.getElementById('edit-location').value = appData.personal_info.location;
+            document.getElementById('edit-summary').value = appData.personal_info.profile;
+            document.getElementById('profile-modal').classList.add('active');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            appData.personal_info.name = document.getElementById('edit-name').value;
+            appData.personal_info.title = document.getElementById('edit-title').value;
+            appData.personal_info.phone = document.getElementById('edit-phone').value;
+            appData.personal_info.email = document.getElementById('edit-email').value;
+            appData.personal_info.website = document.getElementById('edit-website').value;
+            appData.personal_info.location = document.getElementById('edit-location').value;
+            appData.personal_info.profile = document.getElementById('edit-summary').value;
+            closeModal('profile-modal');
+            saveToLocalStorage();
+        }
+
+        // Experience Modal
+        function openAddExpModal(editIdx = null) {
+            const fields = document.getElementById('modal-fields');
+            const exp = editIdx !== null ? appData.work_experience[editIdx] : { role:'', company:'', period:'', details:[''] };
+            
+            document.getElementById('modal-title').innerText = editIdx !== null ? 'Edit Experience' : 'Add Experience';
+            
+            fields.innerHTML = `
+                <div class="form-group"><label>Role / Position</label><input id="exp-role" class="form-control" value="${exp.role}" required></div>
+                <div class="form-group"><label>Company / Location</label><input id="exp-company" class="form-control" value="${exp.company}" required></div>
+                <div class="form-group"><label>Period</label><input id="exp-period" class="form-control" value="${exp.period}" required></div>
+                <div class="form-group"><label>Key Details (comma separated)</label><textarea id="exp-details" class="form-control" rows="3" required>${exp.details.join('\n')}</textarea></div>
+            `;
+
+            document.getElementById('generic-form').onsubmit = (e) => {
+                e.preventDefault();
+                const newExp = {
+                    role: document.getElementById('exp-role').value,
+                    company: document.getElementById('exp-company').value,
+                    period: document.getElementById('exp-period').value,
+                    details: document.getElementById('exp-details').value.split('\n').filter(x => x.trim() !== '')
+                };
+                if(editIdx !== null) appData.work_experience[editIdx] = newExp;
+                else appData.work_experience.push(newExp);
+                closeModal('generic-modal');
+                saveToLocalStorage();
+            };
+            document.getElementById('generic-modal').classList.add('active');
+        }
+
+        function deleteExperience(idx) {
+            if(confirm('Are you sure you want to delete this experience?')) {
+                appData.work_experience.splice(idx, 1);
+                saveToLocalStorage();
+            }
+        }
+
+        // Skills Modal
+        function openAddSkillModal() {
+            const fields = document.getElementById('modal-fields');
+            document.getElementById('modal-title').innerText = 'Add New Skill';
+            fields.innerHTML = `<div class="form-group"><label>Skill Name</label><input id="skill-name" class="form-control" required></div>`;
+            document.getElementById('generic-form').onsubmit = (e) => {
+                e.preventDefault();
+                appData.key_skills.push(document.getElementById('skill-name').value);
+                closeModal('generic-modal');
+                saveToLocalStorage();
+            };
+            document.getElementById('generic-modal').classList.add('active');
+        }
+
+        function deleteSkill(idx) {
+            appData.key_skills.splice(idx, 1);
+            saveToLocalStorage();
+        }
+
+        // Projects Modal
+        function openAddProjectModal(editIdx = null) {
+            const fields = document.getElementById('modal-fields');
+            const proj = editIdx !== null ? appData.projects[editIdx] : { title:'', description:'', link:'' };
+            document.getElementById('modal-title').innerText = editIdx !== null ? 'Edit Project' : 'Add Project';
+            fields.innerHTML = `
+                <div class="form-group"><label>Project Title</label><input id="proj-title" class="form-control" value="${proj.title}" required></div>
+                <div class="form-group"><label>Description</label><textarea id="proj-desc" class="form-control" required>${proj.description}</textarea></div>
+                <div class="form-group"><label>Project Link</label><input id="proj-link" class="form-control" value="${proj.link}" required></div>
+            `;
+            document.getElementById('generic-form').onsubmit = (e) => {
+                e.preventDefault();
+                const newProj = {
+                    title: document.getElementById('proj-title').value,
+                    description: document.getElementById('proj-desc').value,
+                    link: document.getElementById('proj-link').value
+                };
+                if(editIdx !== null) appData.projects[editIdx] = newProj;
+                else appData.projects.push(newProj);
+                closeModal('generic-modal');
+                saveToLocalStorage();
+            };
+            document.getElementById('generic-modal').classList.add('active');
+        }
+
+        function deleteProject(idx) {
+            appData.projects.splice(idx, 1);
+            saveToLocalStorage();
+        }
+
+        // Education Modal
+        function openAddEduModal() {
+            const fields = document.getElementById('modal-fields');
+            document.getElementById('modal-title').innerText = 'Add Education';
+            fields.innerHTML = `
+                <div class="form-group"><label>Degree / Qualification</label><input id="edu-degree" class="form-control" required></div>
+                <div class="form-group"><label>Year</label><input id="edu-year" class="form-control" required></div>
+                <div class="form-group"><label>Details / Institute</label><input id="edu-details" class="form-control" required></div>
+            `;
+            document.getElementById('generic-form').onsubmit = (e) => {
+                e.preventDefault();
+                appData.education.push({
+                    degree: document.getElementById('edu-degree').value,
+                    year: document.getElementById('edu-year').value,
+                    details: document.getElementById('edu-details').value
+                });
+                closeModal('generic-modal');
+                saveToLocalStorage();
+            };
+            document.getElementById('generic-modal').classList.add('active');
+        }
+
+        function deleteEducation(idx) {
+            appData.education.splice(idx, 1);
+            saveToLocalStorage();
+        }
+
+        // PDF Generation
+        function downloadPDF() {
+            const element = document.getElementById('printable-resume');
+            element.style.display = 'block';
+            
+            const opt = {
+                margin:       10,
+                filename:     'Sahdev_Kumar_Resume.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.display = 'none';
+            });
+        }
+
+        // Initial Load
+        renderAll();
+    </script>
+</body>
+</html>
